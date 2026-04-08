@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="container text-center" style="margin: 30px;">
+    <h3>Modificar Producto</h3>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #form="ngForm">
+    <div class="mb-3">
+      <label class="form-label">ID Producto</label>
+      <input type="text" class="form-control" [value]="peticion.idProducto" disabled />
+    </div>
+
+    <div class="mb-3">
+      <label for="descripcion" class="form-label">Descripción</label>
+      <input type="text" class="form-control" id="descripcion" name="descripcion" 
+             required [(ngModel)]="peticion.descripcion" />
+    </div>
+
+    <div class="mb-3">
+      <label for="precio" class="form-label">Precio</label>
+      <input type="number" step="any" class="form-control" id="precio" name="precio" 
+             required [(ngModel)]="peticion.precio" />
+    </div>
+
+    <div class="mb-3">
+      <label for="existencia" class="form-label">Existencia</label>
+      <input type="number" class="form-control" id="existencia" name="existencia" 
+             required [(ngModel)]="peticion.existencia" />
+    </div>
+
+    <div class="text-center">
+      <button type="submit" [disabled]="!form.valid" class="btn btn-warning me-3">
+        Actualizar Producto
+      </button>
+      
+      <a href="/" class="btn btn-danger btn-sm">Regresar</a>
+    </div>
+  </form>
+</div>
